@@ -1,3 +1,5 @@
+import path from 'path';
+
 export const config = {
     //
     // ====================
@@ -52,13 +54,13 @@ export const config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        // capabilities for local Appium web tests on an Android Emulator
-        platformName: 'Android',
-        browserName: 'Chrome',
-        'appium:deviceName': 'Android GoogleAPI Emulator',
-        'appium:platformVersion': '12.0',
-        'appium:automationName': 'UiAutomator2'
-    }],
+    platformName: 'Android',
+    'appium:automationName': 'UiAutomator2',
+    'appium:deviceName': 'Android GoogleAPI Emulator',
+    'appium:platformVersion': '11',
+    'appium:app': './app/android/ApiDemos-debug.apk'
+}],
+
 
     //
     // ===================
