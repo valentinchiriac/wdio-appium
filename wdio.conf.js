@@ -1,4 +1,4 @@
-import path from 'path';
+//import path from 'path';
 
 export const config = {
     //
@@ -47,7 +47,7 @@ export const config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
+    maxInstances: 1,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
@@ -56,9 +56,14 @@ export const config = {
     capabilities: [{
     platformName: 'Android',
     'appium:automationName': 'UiAutomator2',
-    'appium:deviceName': 'Android GoogleAPI Emulator',
+    'appium:deviceName': 'Pixel 4',
     'appium:platformVersion': '11',
-    'appium:app': './app/android/ApiDemos-debug.apk'
+    'appium:app': './app/android/ApiDemos-debug.apk',
+    maxInstances: 1,
+    // stability helpers
+    'appium:disableWindowAnimation': true,
+    'appium:newCommandTimeout': 120,
+    'appium:noReset': true
 }],
 
 
@@ -118,6 +123,9 @@ export const config = {
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
     framework: 'mocha',
+    autoCompileOpts: {
+        autoCompile: true
+    },
     
     //
     // The number of times to retry the entire specfile when it fails as a whole
